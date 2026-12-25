@@ -1,5 +1,5 @@
 /* غيّر الرقم مع كل تحديث. ولو art.js نفسه اتغيّر، غيّر رقمه هنا وفي ARTV جوه index.html */
-const V='layla-6',ART='art.js?v=6',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='layla-7',ART='art.js?v=6',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 /* الرسومات بتتحفظ لوحدها: لو ما نزلتش دلوقتي ما توقفش التحديث */
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))).then(()=>c.add(ART).catch(()=>{}))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('layla-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
