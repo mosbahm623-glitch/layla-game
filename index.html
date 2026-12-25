@@ -8,7 +8,7 @@
 <meta name="description" content="لعبة تلبيس وتنسيق إطلالات بالعربي">
 <meta name="theme-color" content="#4b1f78"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="إطلالة ليلى"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--deep:#4b1f78;--mid:#7a35b0;--hot:#e02bd0;--gold:#ffd257;--ink:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -110,7 +110,7 @@ dialog h2{margin:0 0 6px;font-size:28px;line-height:1.2}dialog p{margin:4px 0 12
 #st{display:flex;justify-content:center;gap:4px}#st svg{width:50px;height:50px;stroke:none}
 .lks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lk{background:#fff2;border-radius:18px;padding:8px}.lk img,#shot{width:100%;border-radius:12px;display:block}.lk div{display:flex;gap:6px;margin-top:6px}
 #shot{user-select:auto;-webkit-user-select:auto;max-height:42vh;object-fit:contain}
-#load{position:absolute;inset:0;display:grid;place-content:center;background:#4b1f78;font-size:22px;font-weight:800;z-index:5}
+#load{position:absolute;inset:0;display:grid;place-content:center;background:#4b1f78;font-size:22px;font-weight:800;z-index:5;text-align:center;padding:24px;gap:12px}#load button{justify-self:center;min-height:50px;padding:4px 28px 7px;border-radius:26px;background:linear-gradient(#ff6ae8,#c814b8);border:3px solid #ffc2f7}#load small{font-size:14px;opacity:.85;direction:ltr;overflow-wrap:anywhere}
 .mp{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.mp button{position:relative;background:#fff2;border:2px solid #dcb0ff80;border-radius:18px;padding:8px 4px;display:grid;justify-items:center;gap:1px;font-size:14px;font-weight:700}.mp b{font-size:24px;line-height:1.1}.mp i{display:flex;height:16px;font-style:normal;font-size:13px}.mp i svg{width:15px;height:15px;stroke:none}.mp button:disabled{opacity:.5}.mp .now{border-color:var(--gold);background:#ffd25733}.mp em{position:absolute;top:-6px;left:-4px;background:#e02bd0;border-radius:10px;padding:0 8px;font-style:normal;font-size:13px}
 .tk{list-style:none;margin:8px 0;padding:0;text-align:start;display:grid;gap:6px}.tk li{background:#fff2;border-radius:14px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px}.tk b{color:var(--gold);flex:none}
 .won{font-size:24px;font-weight:800;color:var(--gold)}.gf{display:grid;justify-items:center}.gf img{width:120px;border-radius:16px;background:#cfa4e6}
@@ -137,10 +137,9 @@ dialog h3{margin:14px 0 6px;font-size:18px;text-align:start}.sg{display:grid;gri
 </style>
 <section class="panel" aria-label="الدولاب"><div id="tabs" role="tablist"></div><div id="cats"></div><div id="grid"></div><div id="cols"></div><div class="foot"><button id="tall" aria-label="وسّعي الدولاب" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button><button id="save"><span>حفظ الإطلالة</span><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M4 16v4h16v-4"/></svg></button></div></section>
 <div id="toast" aria-live="polite"></div>
-<div id="load">بنجهّز الدولاب</div>
+<div id="load" role="status">بنجهّز الدولاب</div><noscript><p style="position:absolute;inset:auto 0 30%;z-index:6;text-align:center;margin:0">اللعبة محتاجة JavaScript شغّال في المتصفح.</p></noscript>
 </main>
 <dialog id="dlg"></dialog>
-<script src="art.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),W=1000,H=1350,SX=15,SW=712,SQ=940,OX=150;
@@ -530,7 +529,7 @@ const LV=[
 const DAY=[[100],[150],[200],[0,5],[250],[300],[500,10]];
 const ST=()=>({dr:'purp',tp:'',bt:'',jk:'',jc:'#5b86c4',sock:'',shoe:'pump',sc:'#a768d6',hj:'#f3c9d6',flip:0,D:{...DD.purp},...MO[0][1],mo:0,shade:'#e8967e',blush:'#f58a86',br:'',ln:'',lc:'#1a0a10',ls:'',lf:'',hl:'',gem:'',nail:'',hen:'',gl:'',head:'tiara',ears:'ear',met:'silver',neck:'',bag:'',bc:'#a768d6',bg:'room',C:{},man:{},lt:'',lb:'',kd:'',pre:null});
 let st=ST(),hist=[],tab='dress',cats={dress:'*',day:'*',occ:'*',top:'*',pnt:'*',skt:'*'},tool='lip',part='all',A,sv={coins:2350,gems:120,own:{},looks:[],lv:{},cur:0,day:'',run:0,tip:0};
-try{sv={...sv,...JSON.parse(localStorage.getItem('layla-gown'))}}catch{}
+try{const o=JSON.parse(localStorage.getItem('layla-gown'))||{};for(const k in o)if(!(k in sv)||typeof o[k]==typeof sv[k]&&o[k]!==null&&Array.isArray(o[k])==Array.isArray(sv[k]))sv[k]=o[k];if(!LV[sv.cur])sv.cur=0;sv.looks=sv.looks.filter(l=>l?.s?.D&&l.p)}catch{}
 const keep=()=>{try{localStorage.setItem('layla-gown',JSON.stringify(sv))}catch{sv.looks.pop()}};
 const teeL=(e,D)=>skirtC(e,{sk:D.top,sk2:'',fin:D.fint||D.fin,pat:D.pt,shape:''},over_(D.tk=='long'?'hood':'tee',D.shape));
 const beltD=(g,D)=>{const bnd=D.tk=='band',c=bnd?dkn(hex(D.sk),.1):D.fin=='denim'||D.fin=='cot'?[122,74,48]:dkn(hex(D.sk),.35);g.beginPath();g.moveTo(470,497);g.quadraticCurveTo(536,516,604,495);g.lineTo(607,522);g.quadraticCurveTo(538,546,467,525);g.closePath();const l=g.createLinearGradient(466,0,606,0);l.addColorStop(0,rgb(dkn(c,.2)));l.addColorStop(.35,rgb(lt(c,.25)));l.addColorStop(1,rgb(dkn(c,.45)));g.fillStyle=l;g.fill();g.lineWidth=1.800;g.strokeStyle=rgb(dkn(c,.7));g.stroke();if(bnd){ball(g,560,516,4,GO);return}g.lineWidth=5;g.strokeStyle='#d99a2e';g.strokeRect(532,502,28,28);g.lineWidth=1.500;g.strokeStyle='#ffe9a8';g.strokeRect(532,502,28,28)};
@@ -568,7 +567,7 @@ addEventListener('resize',()=>view());
 const nozoom=()=>{uz=1;ux=uy=0};
 /* الرجلين بدقة أعلى عشان الزووم */
 const feetHi=()=>{const c=$('ft'),g=c.getContext('2d'),z=5,x=399+SX,y=1170;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1100,900);g.setTransform(z,0,0,z,-x*z,-y*z);LEG(g,st,st.D.shape=='hilo'?935:SHP[st.D.shape][0]);feet(g,st,E.f);g.globalCompositeOperation='destination-over';g.globalCompositeOperation='source-over';g.imageSmoothingQuality='high';g.drawImage(kc(E.f,'sk',st.D,()=>skirtC(E.f,st.D)),SX,0,W,H)};
-const NOW='layla-now',keepNow=()=>{try{localStorage.setItem(NOW,js(st))}catch{}},lastNow=()=>{try{const s=nS(JSON.parse(localStorage.getItem(NOW)));return DM[s.dr]&&SHP[s.D.shape]&&HR.some(h=>h[0]==s.hair)&&(!s.tp||sepOf('tp',s.tp))&&(!s.bt||sepOf('bt',s.bt))&&ART['bg_'+s.bg]?s:null}catch{return null}};
+const NOW='layla-now',keepNow=()=>{try{localStorage.setItem(NOW,js(st))}catch{}},obj=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},lastNow=()=>{const old=st;try{const o=JSON.parse(localStorage.getItem(NOW));if(!o?.D)return null;st=nS(o);const s=dec(enc()),C=obj(o.C);if(!s)return null;for(const k in C)if(/^(dr|tp|bt):/.test(k)&&C[k]&&Object.values(C[k]).every(c=>c===''||/^#[0-9a-f]{6}$/i.test(c)))s.C[k]=C[k];s.man=obj(o.man);s.lt=sepOf('tp',o.lt)?o.lt:'';s.lb=sepOf('bt',o.lb)?o.lb:'';s.kd=['c','w'].includes(o.kd)?o.kd:'';s.sch=s.kd=='c'?1:0;s.wed=s.kd=='w'?1:0;s.pre=o.pre?.man?o.pre:null;return s}catch{return null}finally{st=old}};
 const show=()=>{keepNow();const c=compose(E.f,st),g=$('cv').getContext('2d');g.clearRect(0,0,W,H);g.drawImage(c,0,0);feetHi();lids(st);$('fl').style.transform=st.flip?'scaleX(-1)':'';const b=ART['bg_'+st.bg];if($('bg').src!=b)$('bg').src=b;hud();view()};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`},dnum=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const hud=()=>{$('undo').disabled=!hist.length;$('cn').textContent=sv.coins.toLocaleString('en');$('gn').textContent=sv.gems;$('ch').textContent=`مرحلة ${sv.cur+1}: ${LV[sv.cur][0]}`;$('gift').classList.toggle('new',sv.day!=today())};
@@ -698,10 +697,15 @@ let busy=0,cnt=0;const wink=(ms=620)=>{if(busy||st.gl&&st.gl!='read')return;busy
 const speak=t=>{try{const S=window.speechSynthesis,v=S.getVoices().filter(v=>/^ar/i.test(v.lang));if(!v.length)return;const u=new SpeechSynthesisUtterance(t);u.voice=v.find(x=>/EG/i.test(x.lang))||v[0];u.lang=u.voice.lang;u.pitch=1.35;u.rate=.95;S.cancel();S.speak(u)}catch{}};
 const thank=(voice=1)=>{const b=$('bub'),p=view.p,f=st.flip;wink(900);b.classList.add('on');const m=(f?1000-(560-SX):560-SX)*p.K+p.x,w=b.offsetWidth,h=b.offsetHeight,y=Math.max(110,Math.min(p.h-h-70,195*p.K+p.y)),x=f?m-w-14:m+14;b.style.left=Math.max(8,Math.min(p.w-w-8,x))+'px';b.style.top=y+'px';b.classList.toggle('l',!!f);if(voice)speak('شكرًا يا رويدا');buzz([12,40,12]);clearTimeout(thank.t);thank.t=setTimeout(()=>b.classList.remove('on'),2600)};
 const blink=()=>{if(!busy&&Math.random()<.16)wink(420);else if(!busy&&(!st.gl||st.gl=='read')){$('eyes').classList.add('on');setTimeout(()=>{if(!busy)$('eyes').classList.remove('on')},130)}setTimeout(blink,2400+Math.random()*3000)};
-const start=async d=>{const K=Object.keys(ART);let n=0;A=Object.fromEntries(await Promise.all(K.map(async k=>{const i=await img(ART[k]);$('load').textContent=`بنجهّز الدولاب ${Math.round(++n/K.length*100)}%`;return[k,i]})));{const q=px(A.hand,SW,SQ),z=q.data;for(let i=0;i<z.length;i+=4)z[i+3]=z[i];A.handA=mk(SW,SQ);A.handA.getContext('2d').putImageData(q,0,0)}
- mkPat();E.f=env(1,A);E.m=env(.5,A);if(d?.st){st=nS(d.st);hist=d.hist||[];if(TB.some(t=>t[0]==d.tab))tab=d.tab}else st=lastNow()||st;show();panel();$('load').remove();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(blink,1500);if(!d?.st&&sv.day!=today())setTimeout(()=>{if(!$('dlg').open)daily()},900)};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,tab,hist:hist.slice(-8)}));hot?.ready?hot.ready(start):start(hot?.data??{});
-if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* تحميل الرسومات: بنسبة ظاهرة، ومحاولات تانية لو النت قطع أو الملف نزل ناقص */
+const ARTV='art.js?v=6',msg=t=>{const l=$('load');if(l)l.textContent=t},nap=ms=>new Promise(r=>setTimeout(r,ms)),hasArt=()=>window.ART&&ART.long&&ART.hand&&ART.bg_room;
+const viaTag=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>j(Error('art.js'));document.head.append(e)});
+const viaFetch=async(u,o)=>{const c=new AbortController();let t;const alive=()=>{clearTimeout(t);t=setTimeout(()=>c.abort(),25000)};alive();try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error('art.js '+r.status);const R=r.body?.getReader?.();let b;if(R){const p=[];let n=0;for(;;){const{done,value}=await R.read();if(done)break;alive();p.push(value);n+=value.length;msg(`بنجهّز الدولاب ${Math.min(90,Math.round(n/2043297*90))}%`)}b=new Blob(p)}else b=await r.blob();const x=await b.text();if(!/\}\s*;?\s*$/.test(x))throw Error('art.js incomplete');const e=document.createElement('script');e.textContent=x;document.head.append(e)}finally{clearTimeout(t)}};
+const loadArt=async()=>{let er;for(let i=0;i<4&&!hasArt();i++){if(i){msg('النت بطيء، بنحاول تاني');await nap(i*1200)}try{await(location.protocol=='file:'||i==3?viaTag(ARTV+(i?'&r='+Date.now():'')):viaFetch(ARTV,i?{cache:'reload'}:{}))}catch(e){er=e}}if(!hasArt())throw er||Error('art.js')};
+const fail=e=>{console.error(e);const l=$('load');if(!l)return;l.innerHTML='<div>الدولاب ما اتحمّلش</div><div style="font-size:16px;font-weight:600">اتأكدي إن النت شغال وجرّبي تاني.</div><button id="again">حاولي تاني</button><small></small>';l.querySelector('small').textContent=String(e?.message||e?.type||e).slice(0,120);$('again').onclick=()=>location.reload()};
+const start=async d=>{await loadArt();const K=Object.keys(ART);let n=0;A=Object.fromEntries(await Promise.all(K.map(async k=>{const i=await img(ART[k]).catch(()=>img(ART[k])).catch(()=>{throw Error('image '+k)});msg(`بنجهّز الدولاب ${90+Math.round(++n/K.length*10)}%`);return[k,i]})));{const q=px(A.hand,SW,SQ),z=q.data;for(let i=0;i<z.length;i+=4)z[i+3]=z[i];A.handA=mk(SW,SQ);A.handA.getContext('2d').putImageData(q,0,0)}
+ mkPat();E.f=env(1,A);E.m=env(.5,A);if(d?.st){st=nS(d.st);hist=d.hist||[];if(TB.some(t=>t[0]==d.tab))tab=d.tab}else st=lastNow()||st;try{show();panel()}catch(e){/* لو آخر إطلالة محفوظة فيها عطل نبدأ بالإطلالة الأساسية */console.error(e);st=ST();hist=[];tab='dress';show();panel()}$('load').remove();if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(blink,1500);if(!d?.st&&sv.day!=today())setTimeout(()=>{if(!$('dlg').open)daily()},900)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,tab,hist:hist.slice(-8)}));const go_=d=>start(d).catch(fail);hot?.ready?hot.ready(go_):go_(hot?.data??{});
 }
 </script>
 </body>
